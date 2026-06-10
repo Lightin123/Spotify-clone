@@ -1,0 +1,253 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: black;
+    color: white;
+}
+
+.left {
+    width: 25vw;
+    height: 100vh; /* Exactly full height */
+    position: fixed; /* Glues it to the screen! */
+    top: 0;
+    left: 0;
+    padding: 10px;
+    background-color: black; /* Prevents seeing content underneath it */
+    box-sizing: border-box; /* Keeps padding from breaking the 25vw width */
+}
+
+.left div{
+    margin: 5px;
+}
+
+.right {
+    width: 75vw;
+    min-height: 100vh;
+    position: relative;
+    margin-left: 25vw; /* Pushes it exactly past the sidebar */
+    box-sizing: border-box;
+}
+.home ul{
+    width: 14px;
+    list-style: none;
+}
+.home ul li{
+    display: flex;
+    gap: 15px;
+}
+.home{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+.heading{
+    display: flex;
+    padding: 20px 20px 20px 0px;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.library{
+    padding-left: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    /* This makes the library take up the remaining space in the sidebar */
+    flex-grow: 1; 
+    
+    /* If you get too many songs, this lets JUST the library scroll */
+    overflow-y: auto;
+    height: 80vh;
+}
+
+.library .songs{
+    margin-left: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.footer .links{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.footer .links a{
+    color: grey;
+    text-decoration: none;
+}
+.footer .cookies a{
+    color: rgb(218, 209, 209);
+    font-weight: bolder;
+    text-decoration: none;
+}
+.navbar{
+    margin-top: 15px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 25px 10px 25px;
+    background-color: rgb(34,34,34)
+}
+
+.navbar .buttons #signup{
+    border-style: none;
+    background-color: rgb(34,34,34);
+    padding: 10px;
+    color: aliceblue;
+    width: 7rem;
+    height: 3rem;
+    border-radius: 10px;
+    font-weight: bolder;
+    font-size: large;
+}
+.navbar .buttons #login{
+    border-style: none;
+    background-color: aliceblue;
+    color: #121212;
+    padding: 10px;
+    width: 7rem;
+    height: 3rem;
+    border-radius: 20px;
+    font-weight: bolder;
+    font-size: large;
+    transition: 0.2s ease-out;
+}
+.navbar .buttons #signup:hover{
+    cursor: pointer;
+    color: #d6d6d6;
+    transform: scale(1.05);
+    transition: 0.2s ease-out;
+}
+.navbar .buttons #signup:active{
+    transform: scale(0.95);
+    transition: 0.2s ease-out;
+}
+.navbar .buttons #login:hover{
+    cursor: pointer;
+    color: #393838;
+    transform: scale(1.05);
+    transition: 0.2s ease-out;
+}
+.navbar .buttons #login:active{
+    transform: scale(0.95);
+    transition: 0.2s ease-out;
+}
+
+
+.cardContainer{
+    max-height: 70vh;
+    overflow-y: scroll;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px;
+}
+
+.spotifyPlaylist{
+    background-color: #121212;
+    max-height: 75vh;
+    padding: 16px;
+}
+
+.spotifyPlaylist .card{
+    position: relative;
+    margin-top: 10px;
+    width: 200px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #252525;
+}
+.spotifyPlaylist .card img{
+    width: 100%;
+    object-fit: contain;
+
+}
+.card > *{
+    padding-top: 3px;
+}
+
+/*play button styling */
+.play-button {
+    position: absolute;
+    right: 20px;
+    bottom: 68px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #1cd760; 
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out;
+}
+.play-button:hover {
+  background-color: #1fdf64;
+  transform: scale(1.05);
+}
+
+.play-button:active {
+  transform: scale(0.95);
+}
+.play-button::after {
+  content: "";
+  display: block;
+  border-style: solid;
+  border-width: 9px 0 9px 14px;
+  border-color: transparent transparent transparent #000000;
+  margin-left: 6px;
+} 
+
+.playbar{
+
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    background-color: rgb(75, 77, 75);
+    padding: 12px;
+    box-sizing: border-box;
+
+}
+.playbar .songbuttons{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    
+
+}
+
+.songs ul li {
+    display: grid;
+    /* 3 Columns: 
+       1st column (Icon) -> fixed 30px
+       2nd column (Text details) -> takes up all remaining space (1fr)
+       3rd column (Play button combo) -> automatic width based on content */
+    grid-template-columns: 30px 1fr auto;
+    
+    /* Vertically center align everything inside the row */
+    align-items: center; 
+    
+    /* Space between columns */
+    gap: 15px;
+    
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+/* Optional hover effect just like Spotify */
+.songs ul li:hover {
+    background-color: #252525;
+    cursor: pointer;
+}
