@@ -73,6 +73,7 @@ body{
     justify-content: space-between;
 }
 
+
 .footer .links{
     display: flex;
     flex-wrap: wrap;
@@ -210,15 +211,20 @@ body{
 } 
 
 .playbar{
-
+    border-radius: 20px;
     position: absolute;
     bottom: 10px;
     width: 100%;
-    background-color: rgb(75, 77, 75);
+    background-color: rgb(6, 76, 28);
     padding: 12px;
     box-sizing: border-box;
 
 }
+
+.playbar input{
+    width: 100%;
+}
+
 .playbar .songbuttons{
     display: flex;
     justify-content: space-around;
