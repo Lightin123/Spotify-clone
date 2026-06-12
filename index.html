@@ -147,11 +147,15 @@
                 </div>
             </div>
             <div class="playbar">
-                <input type="range" id="seekBar" value="0" max="100" step="0.1">
+                <input class="seekbar" type="range" id="seekBar" value="0" max="100" step="0.1">
                 <div class="songbuttons invert">
-                    <img src="left.svg" alt="" style="width: 20px;">
-                    <img src="play.svg" style="width: 24px;" alt="">
-                    <img src="right.svg " alt="" style="width: 20px;">
+                    <img class="previous" src="left.svg" alt="" style="width: 20px;">
+                    <img class="play" src="play.svg" style="width: 24px;" alt="">
+                    <img class="next" src="right.svg " alt="" style="width: 20px;">
+                    <div class="time">
+                        <p class="currentTime"></p>
+                        <p class="totalTime"></p>
+                    </div>
                 </div>
             </div>
         </div>

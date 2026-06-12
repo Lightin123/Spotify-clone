@@ -211,6 +211,7 @@ body{
 } 
 
 .playbar{
+    cursor: pointer;
     border-radius: 20px;
     position: absolute;
     bottom: 10px;
@@ -231,6 +232,13 @@ body{
     align-items: center;
     
 
+}
+.playbar .time {
+    display: flex;
+    gap: 4px;
+    color: #101010;
+    position: absolute;
+    right: 50px;
 }
 
 .songs ul li {
